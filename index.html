@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Minds, Big Calm | عقول صغيرة، هدوء كبير</title>
+  <meta name="description" content="منصة رقمية تفاعلية ثنائية اللغة للدعم العاطفي للأطفال — A bilingual interactive emotional-support companion for children." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Safety banner -->
+  <div class="safety-banner" role="note">
+    <span aria-hidden="true">🛡️</span>
+    <span data-i18n="safetyBanner"></span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="cloud" aria-hidden="true">
+        <svg viewBox="0 0 120 80" width="72" height="48" role="img" aria-label="cloud mascot">
+          <path d="M30 65 a20 20 0 0 1 -2-39.8 A26 26 0 0 1 78 18 a22 22 0 0 1 14 42 z" fill="#7cc7e8"/>
+          <circle cx="48" cy="45" r="3.5" fill="#234"/>
+          <circle cx="72" cy="45" r="3.5" fill="#234"/>
+          <path d="M50 55 q10 8 20 0" stroke="#234" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="40" cy="53" r="5" fill="#ffb3c7" opacity=".8"/>
+          <circle cx="80" cy="53" r="5" fill="#ffb3c7" opacity=".8"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Little Minds, Big Calm</h1>
+        <p class="subtitle" data-i18n="subtitle"></p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="stars" title="Calm Stars">
+        <span aria-hidden="true">⭐</span>
+        <span data-i18n="calmStars"></span>:
+        <strong id="starCount">0</strong>
+      </div>
+      <button id="langToggle" class="btn btn-ghost" type="button">English</button>
+      <button id="helpBtn" class="btn btn-help" type="button" data-i18n="needGrownUp"></button>
+    </div>
+  </header>
+
+  <!-- Navigation: 7 sections -->
+  <nav class="main-nav" aria-label="main">
+    <button type="button" data-section="feel" class="nav-btn active" data-i18n="navFeel"></button>
+    <button type="button" data-section="breathing" class="nav-btn" data-i18n="navBreathing"></button>
+    <button type="button" data-section="game" class="nav-btn" data-i18n="navGame"></button>
+    <button type="button" data-section="jar" class="nav-btn" data-i18n="navJar"></button>
+    <button type="button" data-section="buddy" class="nav-btn" data-i18n="navBuddy"></button>
+    <button type="button" data-section="parents" class="nav-btn" data-i18n="navParents"></button>
+    <button type="button" data-section="about" class="nav-btn" data-i18n="navAbout"></button>
+  </nav>
+
+  <main>
+    <!-- 1) How I Feel -->
+    <section id="section-feel" class="panel active">
+      <h2 data-i18n="feelTitle"></h2>
+      <p class="lead" data-i18n="feelLead"></p>
+      <div id="emotionGrid" class="emotion-grid"></div>
+      <div id="emotionResult" class="card result-card" hidden></div>
+    </section>
+
+    <!-- 2) Magic Breathing -->
+    <section id="section-breathing" class="panel">
+      <h2 data-i18n="breathingTitle"></h2>
+      <p class="lead" data-i18n="breathingLead"></p>
+      <div class="pattern-row" id="patternRow"></div>
+      <div class="card breathing-card">
+        <div id="bubble" class="bubble" aria-hidden="true"></div>
+        <p id="breathPhase" class="breath-phase"></p>
+        <p id="breathCount" class="breath-count"></p>
+        <div class="row">
+          <button id="breathToggle" class="btn btn-primary" type="button" data-i18n="start"></button>
+          <button id="soundToggle" class="btn btn-ghost" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) 5-4-3-2-1 Game -->
+    <section id="section-game" class="panel">
+      <h2 data-i18n="gameTitle"></h2>
+      <p class="lead" data-i18n="gameLead"></p>
+      <div id="gameGroups"></div>
+      <p id="gameMessage" class="game-message" role="status"></p>
+      <button id="gameReset" class="btn btn-ghost" type="button" data-i18n="resetGame"></button>
+    </section>
+
+    <!-- 4) Jar of Calm -->
+    <section id="section-jar" class="panel">
+      <h2 data-i18n="jarTitle"></h2>
+      <p class="lead" data-i18n="jarLead"></p>
+      <div class="card jar-card">
+        <div class="jar-emoji" aria-hidden="true">🫙</div>
+        <p id="jarNote" class="jar-note"></p>
+        <div class="row">
+          <button id="jarDraw" class="btn btn-primary" type="button" data-i18n="drawNote"></button>
+          <button id="jarListen" class="btn btn-ghost" type="button" data-i18n="listen"></button>
+          <button id="jarSave" class="btn btn-ghost" type="button" data-i18n="saveFavorite"></button>
+        </div>
+      </div>
+      <h3 data-i18n="favoritesTitle"></h3>
+      <ul id="favoritesList" class="favorites"></ul>
+    </section>
+
+    <!-- 5) Calm Buddy -->
+    <section id="section-buddy" class="panel">
+      <h2 data-i18n="buddyTitle"></h2>
+      <p class="lead" data-i18n="buddyLead"></p>
+      <div class="card chat-card">
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <div class="row quick-row" id="quickPrompts"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" autocomplete="off" />
+          <button class="btn btn-primary" type="submit" data-i18n="send"></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6) Parents & Teachers -->
+    <section id="section-parents" class="panel">
+      <h2 data-i18n="parentsTitle"></h2>
+      <p class="lead" data-i18n="parentsLead"></p>
+      <ol id="parentSteps" class="steps"></ol>
+      <h3 data-i18n="logTitle"></h3>
+      <ul id="sessionLog" class="session-log"></ul>
+      <button id="clearLog" class="btn btn-ghost" type="button" data-i18n="clearLog"></button>
+      <p class="note" data-i18n="parentsSafety"></p>
+    </section>
+
+    <!-- 7) About -->
+    <section id="section-about" class="panel">
+      <h2 data-i18n="aboutTitle"></h2>
+      <p class="lead" data-i18n="aboutLead"></p>
+      <div class="about-grid" id="aboutGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer"></p>
+  </footer>
+
+  <!-- Grown-up help modal -->
+  <div id="helpModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="jar-emoji" aria-hidden="true">💛</div>
+      <h2 id="helpTitle" data-i18n="helpTitle"></h2>
+      <p data-i18n="helpText"></p>
+      <ul id="helpList" class="help-list"></ul>
+      <button id="helpClose" class="btn btn-primary" type="button" data-i18n="helpClose"></button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
